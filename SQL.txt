@@ -1,0 +1,2026 @@
+Retail store Analytics
+mysql> create database retail_store_db;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> Use retail_store_db;
+Database changed
+
+mysql> create table sales(sale_id int, customer_name varchar(50), gender varchar(10),age int, city varchar(30), category varchar(30),product_name varchar(50), payment_mode varchar (20), quantity int, price decimal(10,2), rating decimal (2,1), order_date date);
+Query OK, 0 rows affected (0.18 sec)
+
+mysql> Insert INTO sales Values(1,'Akash','Male',24,'Pune','Electronics','Laptop','UPI',1,55000,4.8,'2026-01-10'),
+    -> (2,'Rahul','Male',26,'Mumbai','Fashion','Shirt','Card',2,2500,4.2,'2026-01-11'),
+    -> (3,'Sneha','Female',23,'Delhi','Beauty','Lipstick','UPI',3,1500,4.5,'2026-01-12'),
+    -> (4,'Priya','Female',25,'Pune','Electronics','Mobile','Card',1,25000,4.7,'2026-01-13'),
+    -> (5,'Aman','Male',28,'Indore','Sports','Cricket Bat','Cash',1,3000,4.1,'2026-01-14'),
+    -> (6,'Rohit','Male',27,'Mumbai','Electronics','Headphones','UPI',2,4000,4.3,'2026-01-15'),
+    -> (7,'Riya','Female',24,'Delhi','Fashion','Jeans','Card',1,2200,4.4,'2026-01-16'),
+    -> (8,'Karan','Male',29,'Pune','Sports','Football','Cash',2,1800,4.0,'2026-01-17'),
+    -> (9,'Neha','Female',22,'Bhopal','Beauty','Face Wash','UPI',4,800,4.6,'2026-01-18'),
+    -> (10,'Vikas','Male',31,'Jaipur','Electronics','Tablet','Card',1,18000,4.5,'2026-01-19'),
+    -> (11,'Pooja','Female',27,'Pune','Fashion','Kurti','UPI',2,1700,4.3,'2026-01-20'),
+    -> (12,'Arjun','Male',30,'Delhi','Electronics','Smart Watch','Card',1,9000,4.6,'2026-01-21'),
+    -> (13,'Anjali','Female',26,'Mumbai','Beauty','Perfume','Cash',1,3500,4.2,'2026-01-22'),
+    -> (14,'Yash','Male',25,'Indore','Sports','Badminton Kit','UPI',1,2800,4.4,'2026-01-23'),
+    -> (15,'Meera','Female',28,'Pune','Electronics','Camera','Card',1,45000,4.9,'2026-01-24'),
+    -> (16,'Sahil','Male',24,'Bhopal','Fashion','Jacket','UPI',1,3200,4.1,'2026-01-25'),
+    -> (17,'Nikita','Female',29,'Jaipur','Beauty','Moisturizer','Card',2,1200,4.7,'2026-01-26'),
+    -> (18,'Harsh','Male',32,'Delhi','Sports','Gym Gloves','Cash',3,900,4.0,'2026-01-27'),
+    -> (19,'Simran','Female',23,'Mumbai','Electronics','Earbuds','UPI',2,2500,4.5,'2026-01-28'),
+    -> (20,'Deepak','Male',27,'Pune','Fashion','T-Shirt','Card',3,1800,4.2,'2026-01-29');
+Query OK, 20 rows affected (0.03 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+1. mysql> Select * from sales;
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop        | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt         | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick      | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile        | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       5 | Aman          | Male   |   28 | Indore | Sports      | Cricket Bat   | Cash         |        1 |  3000.00 |    4.1 | 2026-01-14 |
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones    | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans         | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football      | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash     | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet        | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer   | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves    | Cash         |        3 |   900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt       | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+20 rows in set (0.00 sec)
+
+2. mysql> Select customer_name from sales;
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Rahul         |
+| Sneha         |
+| Priya         |
+| Aman          |
+| Rohit         |
+| Riya          |
+| Karan         |
+| Neha          |
+| Vikas         |
+| Pooja         |
+| Arjun         |
+| Anjali        |
+| Yash          |
+| Meera         |
+| Sahil         |
+| Nikita        |
+| Harsh         |
+| Simran        |
+| Deepak        |
++---------------+
+20 rows in set (0.01 sec)
+
+3. mysql> Select customer_name, city from sales;
++---------------+--------+
+| customer_name | city   |
++---------------+--------+
+| Akash         | Pune   |
+| Rahul         | Mumbai |
+| Sneha         | Delhi  |
+| Priya         | Pune   |
+| Aman          | Indore |
+| Rohit         | Mumbai |
+| Riya          | Delhi  |
+| Karan         | Pune   |
+| Neha          | Bhopal |
+| Vikas         | Jaipur |
+| Pooja         | Pune   |
+| Arjun         | Delhi  |
+| Anjali        | Mumbai |
+| Yash          | Indore |
+| Meera         | Pune   |
+| Sahil         | Bhopal |
+| Nikita        | Jaipur |
+| Harsh         | Delhi  |
+| Simran        | Mumbai |
+| Deepak        | Pune   |
++---------------+--------+
+20 rows in set (0.01 sec)
+
+4. mysql> Select product_name, price from sales;
++---------------+----------+
+| product_name  | price    |
++---------------+----------+
+| Laptop        | 55000.00 |
+| Shirt         |  2500.00 |
+| Lipstick      |  1500.00 |
+| Mobile        | 25000.00 |
+| Cricket Bat   |  3000.00 |
+| Headphones    |  4000.00 |
+| Jeans         |  2200.00 |
+| Football      |  1800.00 |
+| Face Wash     |   800.00 |
+| Tablet        | 18000.00 |
+| Kurti         |  1700.00 |
+| Smart Watch   |  9000.00 |
+| Perfume       |  3500.00 |
+| Badminton Kit |  2800.00 |
+| Camera        | 45000.00 |
+| Jacket        |  3200.00 |
+| Moisturizer   |  1200.00 |
+| Gym Gloves    |   900.00 |
+| Earbuds       |  2500.00 |
+| T-Shirt       |  1800.00 |
++---------------+----------+
+20 rows in set (0.01 sec)
+
+5. mysql> Select distinct(city) from sales;
++--------+
+| city   |
++--------+
+| Pune   |
+| Mumbai |
+| Delhi  |
+| Indore |
+| Bhopal |
+| Jaipur |
++--------+
+6 rows in set (0.01 sec)
+
+6. mysql> Select distinct(category) from sales;
++-------------+
+| category    |
++-------------+
+| Electronics |
+| Fashion     |
+| Beauty      |
+| Sports      |
++-------------+
+4 rows in set (0.00 sec)
+
+7. mysql> Select distinct(payment_mode) from sales;
++--------------+
+| payment_mode |
++--------------+
+| UPI          |
+| Card         |
+| Cash         |
++--------------+
+3 rows in set (0.00 sec)
+
+8. mysql> Select customer_name from sales where gender = "Male";
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Rahul         |
+| Aman          |
+| Rohit         |
+| Karan         |
+| Vikas         |
+| Arjun         |
+| Yash          |
+| Sahil         |
+| Harsh         |
+| Deepak        |
++---------------+
+11 rows in set (0.02 sec)
+
+9. mysql> Select customer_name from sales where gender = "Female";
++---------------+
+| customer_name |
++---------------+
+| Sneha         |
+| Priya         |
+| Riya          |
+| Neha          |
+| Pooja         |
+| Anjali        |
+| Meera         |
+| Nikita        |
+| Simran        |
++---------------+
+9 rows in set (0.01 sec)
+
+10. mysql> Select customer_name, rating from sales;
++---------------+--------+
+| customer_name | rating |
++---------------+--------+
+| Akash         |    4.8 |
+| Rahul         |    4.2 |
+| Sneha         |    4.5 |
+| Priya         |    4.7 |
+| Aman          |    4.1 |
+| Rohit         |    4.3 |
+| Riya          |    4.4 |
+| Karan         |    4.0 |
+| Neha          |    4.6 |
+| Vikas         |    4.5 |
+| Pooja         |    4.3 |
+| Arjun         |    4.6 |
+| Anjali        |    4.2 |
+| Yash          |    4.4 |
+| Meera         |    4.9 |
+| Sahil         |    4.1 |
+| Nikita        |    4.7 |
+| Harsh         |    4.0 |
+| Simran        |    4.5 |
+| Deepak        |    4.2 |
++---------------+--------+
+20 rows in set (0.02 sec)
+
+11. mysql> Select customer_name from sales where city ="Pune";
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Priya         |
+| Karan         |
+| Pooja         |
+| Meera         |
+| Deepak        |
++---------------+
+6 rows in set (0.00 sec)
+
+12. mysql> Select customer_name from sales where city ="Mumbai";
++---------------+
+| customer_name |
++---------------+
+| Rahul         |
+| Rohit         |
+| Anjali        |
+| Simran        |
++---------------+
+4 rows in set (0.00 sec)
+
+13. mysql> Select distinct(product_name) from sales where category ="Electronics";
++--------------+
+| product_name |
++--------------+
+| Laptop       |
+| Mobile       |
+| Headphones   |
+| Tablet       |
+| Smart Watch  |
+| Camera       |
+| Earbuds      |
++--------------+
+7 rows in set (0.01 sec)
+
+14. mysql> Select distinct(product_name) from sales where category ="Fashion";
++--------------+
+| product_name |
++--------------+
+| Shirt        |
+| Jeans        |
+| Kurti        |
+| Jacket       |
+| T-Shirt      |
++--------------+
+5 rows in set (0.01 sec)
+
+15. mysql> Select distinct(product_name) from sales where category ="Sports";
++---------------+
+| product_name  |
++---------------+
+| Cricket Bat   |
+| Football      |
+| Badminton Kit |
+| Gym Gloves    |
++---------------+
+4 rows in set (0.00 sec)
+
+16. mysql> Select distinct(product_name) from sales where price > 5000;
++--------------+
+| product_name |
++--------------+
+| Laptop       |
+| Mobile       |
+| Tablet       |
+| Smart Watch  |
+| Camera       |
++--------------+
+5 rows in set (0.01 sec)
+
+17. mysql> Select distinct(product_name) from sales where price < 5000;
++---------------+
+| product_name  |
++---------------+
+| Shirt         |
+| Lipstick      |
+| Cricket Bat   |
+| Headphones    |
+| Jeans         |
+| Football      |
+| Face Wash     |
+| Kurti         |
+| Perfume       |
+| Badminton Kit |
+| Jacket        |
+| Moisturizer   |
+| Gym Gloves    |
+| Earbuds       |
+| T-Shirt       |
++---------------+
+15 rows in set (0.00 sec)
+
+18. mysql> Select customer_name from sales where age > 25;
++---------------+
+| customer_name |
++---------------+
+| Rahul         |
+| Aman          |
+| Rohit         |
+| Karan         |
+| Vikas         |
+| Pooja         |
+| Arjun         |
+| Anjali        |
+| Meera         |
+| Nikita        |
+| Harsh         |
+| Deepak        |
++---------------+
+12 rows in set (0.01 sec)
+
+19. mysql> Select customer_name from sales where age < 25;
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Sneha         |
+| Riya          |
+| Neha          |
+| Sahil         |
+| Simran        |
++---------------+
+6 rows in set (0.00 sec)
+
+20. mysql> Select product_name from sales where rating > 4.5;
++--------------+
+| product_name |
++--------------+
+| Laptop       |
+| Mobile       |
+| Face Wash    |
+| Smart Watch  |
+| Camera       |
+| Moisturizer  |
++--------------+
+6 rows in set (0.01 sec)
+
+21. mysql> Select * from sales where payment_mode = "UPI";
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop        | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick      | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones    | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash     | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+8 rows in set (0.00 sec)
+
+22. mysql> Select * from sales where payment_mode = "Card";
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt        | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile       | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans        | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet       | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch  | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera       | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer  | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt      | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+8 rows in set (0.00 sec)
+
+23. mysql> Select * from sales where payment_mode = "Cash";
++---------+---------------+--------+------+--------+----------+--------------+--------------+----------+---------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category | product_name | payment_mode | quantity | price   | rating | order_date |
++---------+---------------+--------+------+--------+----------+--------------+--------------+----------+---------+--------+------------+
+|       5 | Aman          | Male   |   28 | Indore | Sports   | Cricket Bat  | Cash         |        1 | 3000.00 |    4.1 | 2026-01-14 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports   | Football     | Cash         |        2 | 1800.00 |    4.0 | 2026-01-17 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty   | Perfume      | Cash         |        1 | 3500.00 |    4.2 | 2026-01-22 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports   | Gym Gloves   | Cash         |        3 |  900.00 |    4.0 | 2026-01-27 |
++---------+---------------+--------+------+--------+----------+--------------+--------------+----------+---------+--------+------------+
+4 rows in set (0.01 sec)
+
+24. mysql> Select distinct(product_name) from sales where city = "Pune" and category = "Electronics";
++--------------+
+| product_name |
++--------------+
+| Laptop       |
+| Mobile       |
+| Camera       |
++--------------+
+3 rows in set (0.00 sec)
+
+25. mysql> Select distinct(product_name) from sales where city = "Mumbai" and category = "Fashion";
++--------------+
+| product_name |
++--------------+
+| Shirt        |
++--------------+
+1 row in set (0.00 sec)
+
+26. mysql> Select customer_name from sales where city = "Delhi" and gender = "Female";
++---------------+
+| customer_name |
++---------------+
+| Sneha         |
+| Riya          |
++---------------+
+2 rows in set (0.01 sec)
+
+27.mysql> Select customer_name from sales where city = "Pune" and gender = "Male";
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Karan         |
+| Deepak        |
++---------------+
+3 rows in set (0.00 sec) 
+
+28. mysql> Select product_name from sales where price >= 2000 and price <= 10000;
++---------------+
+| product_name  |
++---------------+
+| Shirt         |
+| Cricket Bat   |
+| Headphones    |
+| Jeans         |
+| Smart Watch   |
+| Perfume       |
+| Badminton Kit |
+| Jacket        |
+| Earbuds       |
++---------------+
+9 rows in set (0.01 sec)
+
+29. mysql> Select customer_name from sales where age >= 24 and age <= 30;
++---------------+
+| customer_name |
++---------------+
+| Akash         |
+| Rahul         |
+| Priya         |
+| Aman          |
+| Rohit         |
+| Riya          |
+| Karan         |
+| Pooja         |
+| Arjun         |
+| Anjali        |
+| Yash          |
+| Meera         |
+| Sahil         |
+| Nikita        |
+| Deepak        |
++---------------+
+15 rows in set (0.00 sec)
+
+
+30. mysql> Select * from sales where order_date > 2026-01-20;
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop        | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt         | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick      | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile        | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       5 | Aman          | Male   |   28 | Indore | Sports      | Cricket Bat   | Cash         |        1 |  3000.00 |    4.1 | 2026-01-14 |
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones    | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans         | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football      | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash     | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet        | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer   | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves    | Cash         |        3 |   900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt       | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+20 rows in set, 1 warning (0.01 sec)
+
+31. mysql> Select product_name, price from sales order by price ASC;
++---------------+----------+
+| product_name  | price    |
++---------------+----------+
+| Face Wash     |   800.00 |
+| Gym Gloves    |   900.00 |
+| Moisturizer   |  1200.00 |
+| Lipstick      |  1500.00 |
+| Kurti         |  1700.00 |
+| Football      |  1800.00 |
+| T-Shirt       |  1800.00 |
+| Jeans         |  2200.00 |
+| Shirt         |  2500.00 |
+| Earbuds       |  2500.00 |
+| Badminton Kit |  2800.00 |
+| Cricket Bat   |  3000.00 |
+| Jacket        |  3200.00 |
+| Perfume       |  3500.00 |
+| Headphones    |  4000.00 |
+| Smart Watch   |  9000.00 |
+| Tablet        | 18000.00 |
+| Mobile        | 25000.00 |
+| Camera        | 45000.00 |
+| Laptop        | 55000.00 |
++---------------+----------+
+20 rows in set (0.03 sec)
+
+32. mysql> Select product_name, price from sales order by price DESC;
++---------------+----------+
+| product_name  | price    |
++---------------+----------+
+| Laptop        | 55000.00 |
+| Camera        | 45000.00 |
+| Mobile        | 25000.00 |
+| Tablet        | 18000.00 |
+| Smart Watch   |  9000.00 |
+| Headphones    |  4000.00 |
+| Perfume       |  3500.00 |
+| Jacket        |  3200.00 |
+| Cricket Bat   |  3000.00 |
+| Badminton Kit |  2800.00 |
+| Shirt         |  2500.00 |
+| Earbuds       |  2500.00 |
+| Jeans         |  2200.00 |
+| Football      |  1800.00 |
+| T-Shirt       |  1800.00 |
+| Kurti         |  1700.00 |
+| Lipstick      |  1500.00 |
+| Moisturizer   |  1200.00 |
+| Gym Gloves    |   900.00 |
+| Face Wash     |   800.00 |
++---------------+----------+
+20 rows in set (0.00 sec)
+
+33. mysql> Select customer_name, age from sales order by age ASC;
++---------------+------+
+| customer_name | age  |
++---------------+------+
+| Neha          |   22 |
+| Sneha         |   23 |
+| Simran        |   23 |
+| Akash         |   24 |
+| Riya          |   24 |
+| Sahil         |   24 |
+| Priya         |   25 |
+| Yash          |   25 |
+| Rahul         |   26 |
+| Anjali        |   26 |
+| Rohit         |   27 |
+| Pooja         |   27 |
+| Deepak        |   27 |
+| Aman          |   28 |
+| Meera         |   28 |
+| Karan         |   29 |
+| Nikita        |   29 |
+| Arjun         |   30 |
+| Vikas         |   31 |
+| Harsh         |   32 |
++---------------+------+
+20 rows in set (0.01 sec)
+
+34. mysql> Select customer_name, age from sales order by age DESC;
++---------------+------+
+| customer_name | age  |
++---------------+------+
+| Harsh         |   32 |
+| Vikas         |   31 |
+| Arjun         |   30 |
+| Karan         |   29 |
+| Nikita        |   29 |
+| Aman          |   28 |
+| Meera         |   28 |
+| Rohit         |   27 |
+| Pooja         |   27 |
+| Deepak        |   27 |
+| Rahul         |   26 |
+| Anjali        |   26 |
+| Priya         |   25 |
+| Yash          |   25 |
+| Akash         |   24 |
+| Riya          |   24 |
+| Sahil         |   24 |
+| Sneha         |   23 |
+| Simran        |   23 |
+| Neha          |   22 |
++---------------+------+
+20 rows in set (0.00 sec)
+
+35. mysql> Select product_name, rating from sales order by rating DESC;
++---------------+--------+
+| product_name  | rating |
++---------------+--------+
+| Camera        |    4.9 |
+| Laptop        |    4.8 |
+| Mobile        |    4.7 |
+| Moisturizer   |    4.7 |
+| Face Wash     |    4.6 |
+| Smart Watch   |    4.6 |
+| Lipstick      |    4.5 |
+| Tablet        |    4.5 |
+| Earbuds       |    4.5 |
+| Jeans         |    4.4 |
+| Badminton Kit |    4.4 |
+| Headphones    |    4.3 |
+| Kurti         |    4.3 |
+| Shirt         |    4.2 |
+| Perfume       |    4.2 |
+| T-Shirt       |    4.2 |
+| Cricket Bat   |    4.1 |
+| Jacket        |    4.1 |
+| Football      |    4.0 |
+| Gym Gloves    |    4.0 |
++---------------+--------+
+20 rows in set (0.01 sec)
+
+36. mysql> Select product_name, price from sales order by price DESC limit 1;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Laptop       | 55000.00 |
++--------------+----------+
+1 row in set (0.01 sec)
+
+37. mysql> Select product_name, price from sales order by price ASC limit 1;
++--------------+--------+
+| product_name | price  |
++--------------+--------+
+| Face Wash    | 800.00 |
++--------------+--------+
+1 row in set (0.00 sec)
+
+38. mysql> Select product_name, rating from sales order by rating ASC limit 1;
++--------------+--------+
+| product_name | rating |
++--------------+--------+
+| Football     |    4.0 |
++--------------+--------+
+1 row in set (0.00 sec)
+
+39. mysql> Select product_name, order_date from sales order by order_date DESC limit 1;
++--------------+------------+
+| product_name | order_date |
++--------------+------------+
+| T-Shirt      | 2026-01-29 |
++--------------+------------+
+1 row in set (0.00 sec)
+
+40. mysql> Select product_name, order_date from sales order by order_date ASC limit 1;
++--------------+------------+
+| product_name | order_date |
++--------------+------------+
+| Laptop       | 2026-01-10 |
++--------------+------------+
+1 row in set (0.01 sec)
+
+41. mysql> Select * from sales limit 5;
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop       | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt        | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick     | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile       | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       5 | Aman          | Male   |   28 | Indore | Sports      | Cricket Bat  | Cash         |        1 |  3000.00 |    4.1 | 2026-01-14 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+5 rows in set (0.01 sec)
+
+42. mysql> Select product_name, price from sales order by price DESC limit 3;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Laptop       | 55000.00 |
+| Camera       | 45000.00 |
+| Mobile       | 25000.00 |
++--------------+----------+
+3 rows in set (0.01 sec)
+
+43. mysql> Select product_name, rating from sales order by rating DESC limit 5;
++--------------+--------+
+| product_name | rating |
++--------------+--------+
+| Camera       |    4.9 |
+| Laptop       |    4.8 |
+| Moisturizer  |    4.7 |
+| Mobile       |    4.7 |
+| Face Wash    |    4.6 |
++--------------+--------+
+5 rows in set (0.00 sec)
+
+44. mysql> Select product_name, price from sales order by price DESC limit 1 offset 1;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Camera       | 45000.00 |
++--------------+----------+
+1 row in set (0.00 sec)
+
+45. mysql> Select product_name, price from sales order by price DESC limit 1 offset 2;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Mobile       | 25000.00 |
++--------------+----------+
+1 row in set (0.00 sec)
+
+
+46. mysql> Select * from sales limit 15 offset 5;
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones    | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans         | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football      | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash     | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet        | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer   | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves    | Cash         |        3 |   900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt       | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+15 rows in set (0.00 sec)
+
+47. mysql> Select * from sales limit 5 offset 5;
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones   | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans        | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football     | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash    | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet       | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+5 rows in set (0.00 sec)
+
+48. mysql> Select * from sales limit 5 offset 10;
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+5 rows in set (0.01 sec)
+
+49. mysql> Select * from sales limit 5 offset 15;
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price   | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket       | UPI          |        1 | 3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer  | Card         |        2 | 1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves   | Cash         |        3 |  900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds      | UPI          |        2 | 2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt      | Card         |        3 | 1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+5 rows in set (0.00 sec)
+
+50. mysql> Select * from sales order by order_date DESC limit 3;
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price   | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt      | Card         |        3 | 1800.00 |    4.2 | 2026-01-29 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds      | UPI          |        2 | 2500.00 |    4.5 | 2026-01-28 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves   | Cash         |        3 |  900.00 |    4.0 | 2026-01-27 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+---------+--------+------------+
+3 rows in set (0.01 sec)
+
+51. mysql> Select count(sale_id) from sales;
++----------------+
+| count(sale_id) |
++----------------+
+|             20 |
++----------------+
+1 row in set (0.02 sec)
+
+
+52. mysql> Select product_name, quantity, price, quantity*price as revenue from sales;
++---------------+----------+----------+----------+
+| product_name  | quantity | price    | revenue  |
++---------------+----------+----------+----------+
+| Laptop        |        1 | 55000.00 | 55000.00 |
+| Shirt         |        2 |  2500.00 |  5000.00 |
+| Lipstick      |        3 |  1500.00 |  4500.00 |
+| Mobile        |        1 | 25000.00 | 25000.00 |
+| Cricket Bat   |        1 |  3000.00 |  3000.00 |
+| Headphones    |        2 |  4000.00 |  8000.00 |
+| Jeans         |        1 |  2200.00 |  2200.00 |
+| Football      |        2 |  1800.00 |  3600.00 |
+| Face Wash     |        4 |   800.00 |  3200.00 |
+| Tablet        |        1 | 18000.00 | 18000.00 |
+| Kurti         |        2 |  1700.00 |  3400.00 |
+| Smart Watch   |        1 |  9000.00 |  9000.00 |
+| Perfume       |        1 |  3500.00 |  3500.00 |
+| Badminton Kit |        1 |  2800.00 |  2800.00 |
+| Camera        |        1 | 45000.00 | 45000.00 |
+| Jacket        |        1 |  3200.00 |  3200.00 |
+| Moisturizer   |        2 |  1200.00 |  2400.00 |
+| Gym Gloves    |        3 |   900.00 |  2700.00 |
+| Earbuds       |        2 |  2500.00 |  5000.00 |
+| T-Shirt       |        3 |  1800.00 |  5400.00 |
++---------------+----------+----------+----------+
+20 rows in set (0.05 sec)
+
+53. mysql> Select Avg(quantity*price) from sales;
++---------------------+
+| Avg(quantity*price) |
++---------------------+
+|        10495.000000 |
++---------------------+
+1 row in set (0.01 sec)
+
+54. mysql> Select max(quantity*price) from sales;
++---------------------+
+| max(quantity*price) |
++---------------------+
+|            55000.00 |
++---------------------+
+1 row in set (0.01 sec)
+
+55.mysql> Select min(quantity*price) from sales;
++---------------------+
+| min(quantity*price) |
++---------------------+
+|             2200.00 |
++---------------------+
+1 row in set (0.00 sec)
+
+56. mysql> Select max(rating) from sales;
++-------------+
+| max(rating) |
++-------------+
+|         4.9 |
++-------------+
+1 row in set (0.01 sec)
+
+57. mysql> Select min(rating) from sales;
++-------------+
+| min(rating) |
++-------------+
+|         4.0 |
++-------------+
+1 row in set (0.00 sec)
+
+58. mysql> Select Avg(rating) from sales;
++-------------+
+| Avg(rating) |
++-------------+
+|     4.40000 |
++-------------+
+1 row in set (0.00 sec)
+
+59. mysql> Select sum(quantity) from sales;
++---------------+
+| sum(quantity) |
++---------------+
+|            35 |
++---------------+
+1 row in set (0.00 sec)
+
+60. mysql> Select avg(quantity) from sales;
++---------------+
+| avg(quantity) |
++---------------+
+|        1.7500 |
++---------------+
+1 row in set (0.01 sec)
+
+61. mysql> Select max(quantity) from sales;
++---------------+
+| max(quantity) |
++---------------+
+|             4 |
++---------------+
+1 row in set (0.01 sec)
+
+62. mysql> Select min(quantity) from sales;
++---------------+
+| min(quantity) |
++---------------+
+|             1 |
++---------------+
+1 row in set (0.00 sec)
+
+63. mysql> Select sum(quantity) from sales where category = "electronics";
++---------------+
+| sum(quantity) |
++---------------+
+|             9 |
++---------------+
+1 row in set (0.01 sec)
+
+64. mysql> Select sum(quantity) from sales where category = "fashion";
++---------------+
+| sum(quantity) |
++---------------+
+|             9 |
++---------------+
+1 row in set (0.00 sec)
+
+65. mysql> Select sum(quantity) from sales where category = "sports";
++---------------+
+| sum(quantity) |
++---------------+
+|             7 |
++---------------+
+1 row in set (0.00 sec)
+
+66. mysql> Select Upper(customer_name) from sales;
++----------------------+
+| Upper(customer_name) |
++----------------------+
+| AKASH                |
+| RAHUL                |
+| SNEHA                |
+| PRIYA                |
+| AMAN                 |
+| ROHIT                |
+| RIYA                 |
+| KARAN                |
+| NEHA                 |
+| VIKAS                |
+| POOJA                |
+| ARJUN                |
+| ANJALI               |
+| YASH                 |
+| MEERA                |
+| SAHIL                |
+| NIKITA               |
+| HARSH                |
+| SIMRAN               |
+| DEEPAK               |
++----------------------+
+20 rows in set (0.03 sec)
+
+67. mysql> Select lower(customer_name) from sales;
++----------------------+
+| lower(customer_name) |
++----------------------+
+| akash                |
+| rahul                |
+| sneha                |
+| priya                |
+| aman                 |
+| rohit                |
+| riya                 |
+| karan                |
+| neha                 |
+| vikas                |
+| pooja                |
+| arjun                |
+| anjali               |
+| yash                 |
+| meera                |
+| sahil                |
+| nikita               |
+| harsh                |
+| simran               |
+| deepak               |
++----------------------+
+20 rows in set (0.00 sec)
+
+68. mysql> Select length(customer_name) from sales;
++-----------------------+
+| length(customer_name) |
++-----------------------+
+|                     5 |
+|                     5 |
+|                     5 |
+|                     5 |
+|                     4 |
+|                     5 |
+|                     4 |
+|                     5 |
+|                     4 |
+|                     5 |
+|                     5 |
+|                     5 |
+|                     6 |
+|                     4 |
+|                     5 |
+|                     5 |
+|                     6 |
+|                     5 |
+|                     6 |
+|                     6 |
++-----------------------+
+20 rows in set (0.01 sec)
+
+69. mysql> Select length(city) from sales;
++--------------+
+| length(city) |
++--------------+
+|            4 |
+|            6 |
+|            5 |
+|            4 |
+|            6 |
+|            6 |
+|            5 |
+|            4 |
+|            6 |
+|            6 |
+|            4 |
+|            5 |
+|            6 |
+|            6 |
+|            4 |
+|            6 |
+|            6 |
+|            5 |
+|            6 |
+|            4 |
++--------------+
+20 rows in set (0.00 sec)
+
+70. mysql> Select concat(customer_name,'-',city) from sales;
++--------------------------------+
+| concat(customer_name,'-',city) |
++--------------------------------+
+| Akash-Pune                     |
+| Rahul-Mumbai                   |
+| Sneha-Delhi                    |
+| Priya-Pune                     |
+| Aman-Indore                    |
+| Rohit-Mumbai                   |
+| Riya-Delhi                     |
+| Karan-Pune                     |
+| Neha-Bhopal                    |
+| Vikas-Jaipur                   |
+| Pooja-Pune                     |
+| Arjun-Delhi                    |
+| Anjali-Mumbai                  |
+| Yash-Indore                    |
+| Meera-Pune                     |
+| Sahil-Bhopal                   |
+| Nikita-Jaipur                  |
+| Harsh-Delhi                    |
+| Simran-Mumbai                  |
+| Deepak-Pune                    |
++--------------------------------+
+20 rows in set (0.02 sec)
+
+71. mysql> Select customer_name,replace(customer_name,'a','@') from sales;
++---------------+--------------------------------+
+| customer_name | replace(customer_name,'a','@') |
++---------------+--------------------------------+
+| Akash         | Ak@sh                          |
+| Rahul         | R@hul                          |
+| Sneha         | Sneh@                          |
+| Priya         | Priy@                          |
+| Aman          | Am@n                           |
+| Rohit         | Rohit                          |
+| Riya          | Riy@                           |
+| Karan         | K@r@n                          |
+| Neha          | Neh@                           |
+| Vikas         | Vik@s                          |
+| Pooja         | Pooj@                          |
+| Arjun         | Arjun                          |
+| Anjali        | Anj@li                         |
+| Yash          | Y@sh                           |
+| Meera         | Meer@                          |
+| Sahil         | S@hil                          |
+| Nikita        | Nikit@                         |
+| Harsh         | H@rsh                          |
+| Simran        | Simr@n                         |
+| Deepak        | Deep@k                         |
++---------------+--------------------------------+
+20 rows in set (0.07 sec)
+
+72. mysql> Select customer_name,replace(customer_name,'e','*') from sales;
++---------------+--------------------------------+
+| customer_name | replace(customer_name,'e','*') |
++---------------+--------------------------------+
+| Akash         | Akash                          |
+| Rahul         | Rahul                          |
+| Sneha         | Sn*ha                          |
+| Priya         | Priya                          |
+| Aman          | Aman                           |
+| Rohit         | Rohit                          |
+| Riya          | Riya                           |
+| Karan         | Karan                          |
+| Neha          | N*ha                           |
+| Vikas         | Vikas                          |
+| Pooja         | Pooja                          |
+| Arjun         | Arjun                          |
+| Anjali        | Anjali                         |
+| Yash          | Yash                           |
+| Meera         | M**ra                          |
+| Sahil         | Sahil                          |
+| Nikita        | Nikita                         |
+| Harsh         | Harsh                          |
+| Simran        | Simran                         |
+| Deepak        | D**pak                         |
++---------------+--------------------------------+
+20 rows in set (0.00 sec)
+
+73. mysql> Select customer_name,trim(customer_name) from sales;
++---------------+---------------------+
+| customer_name | trim(customer_name) |
++---------------+---------------------+
+| Akash         | Akash               |
+| Rahul         | Rahul               |
+| Sneha         | Sneha               |
+| Priya         | Priya               |
+| Aman          | Aman                |
+| Rohit         | Rohit               |
+| Riya          | Riya                |
+| Karan         | Karan               |
+| Neha          | Neha                |
+| Vikas         | Vikas               |
+| Pooja         | Pooja               |
+| Arjun         | Arjun               |
+| Anjali        | Anjali              |
+| Yash          | Yash                |
+| Meera         | Meera               |
+| Sahil         | Sahil               |
+| Nikita        | Nikita              |
+| Harsh         | Harsh               |
+| Simran        | Simran              |
+| Deepak        | Deepak              |
++---------------+---------------------+
+20 rows in set (0.02 sec)
+
+74. mysql> Select customer_name,left(customer_name,3) from sales;
++---------------+-----------------------+
+| customer_name | left(customer_name,3) |
++---------------+-----------------------+
+| Akash         | Aka                   |
+| Rahul         | Rah                   |
+| Sneha         | Sne                   |
+| Priya         | Pri                   |
+| Aman          | Ama                   |
+| Rohit         | Roh                   |
+| Riya          | Riy                   |
+| Karan         | Kar                   |
+| Neha          | Neh                   |
+| Vikas         | Vik                   |
+| Pooja         | Poo                   |
+| Arjun         | Arj                   |
+| Anjali        | Anj                   |
+| Yash          | Yas                   |
+| Meera         | Mee                   |
+| Sahil         | Sah                   |
+| Nikita        | Nik                   |
+| Harsh         | Har                   |
+| Simran        | Sim                   |
+| Deepak        | Dee                   |
++---------------+-----------------------+
+20 rows in set (0.02 sec)
+
+75. mysql> Select city,right(city,2) from sales;
++--------+---------------+
+| city   | right(city,2) |
++--------+---------------+
+| Pune   | ne            |
+| Mumbai | ai            |
+| Delhi  | hi            |
+| Pune   | ne            |
+| Indore | re            |
+| Mumbai | ai            |
+| Delhi  | hi            |
+| Pune   | ne            |
+| Bhopal | al            |
+| Jaipur | ur            |
+| Pune   | ne            |
+| Delhi  | hi            |
+| Mumbai | ai            |
+| Indore | re            |
+| Pune   | ne            |
+| Bhopal | al            |
+| Jaipur | ur            |
+| Delhi  | hi            |
+| Mumbai | ai            |
+| Pune   | ne            |
++--------+---------------+
+20 rows in set (0.01 sec)
+
+76. mysql> Select product_name,round(price) from sales;
++---------------+--------------+
+| product_name  | round(price) |
++---------------+--------------+
+| Laptop        |        55000 |
+| Shirt         |         2500 |
+| Lipstick      |         1500 |
+| Mobile        |        25000 |
+| Cricket Bat   |         3000 |
+| Headphones    |         4000 |
+| Jeans         |         2200 |
+| Football      |         1800 |
+| Face Wash     |          800 |
+| Tablet        |        18000 |
+| Kurti         |         1700 |
+| Smart Watch   |         9000 |
+| Perfume       |         3500 |
+| Badminton Kit |         2800 |
+| Camera        |        45000 |
+| Jacket        |         3200 |
+| Moisturizer   |         1200 |
+| Gym Gloves    |          900 |
+| Earbuds       |         2500 |
+| T-Shirt       |         1800 |
++---------------+--------------+
+20 rows in set (0.02 sec)
+
+77. mysql> Select product_name,ceil(price) from sales;
++---------------+-------------+
+| product_name  | ceil(price) |
++---------------+-------------+
+| Laptop        |       55000 |
+| Shirt         |        2500 |
+| Lipstick      |        1500 |
+| Mobile        |       25000 |
+| Cricket Bat   |        3000 |
+| Headphones    |        4000 |
+| Jeans         |        2200 |
+| Football      |        1800 |
+| Face Wash     |         800 |
+| Tablet        |       18000 |
+| Kurti         |        1700 |
+| Smart Watch   |        9000 |
+| Perfume       |        3500 |
+| Badminton Kit |        2800 |
+| Camera        |       45000 |
+| Jacket        |        3200 |
+| Moisturizer   |        1200 |
+| Gym Gloves    |         900 |
+| Earbuds       |        2500 |
+| T-Shirt       |        1800 |
++---------------+-------------+
+20 rows in set (0.01 sec)
+
+78. mysql> Select product_name,floor(price) from sales;
++---------------+--------------+
+| product_name  | floor(price) |
++---------------+--------------+
+| Laptop        |        55000 |
+| Shirt         |         2500 |
+| Lipstick      |         1500 |
+| Mobile        |        25000 |
+| Cricket Bat   |         3000 |
+| Headphones    |         4000 |
+| Jeans         |         2200 |
+| Football      |         1800 |
+| Face Wash     |          800 |
+| Tablet        |        18000 |
+| Kurti         |         1700 |
+| Smart Watch   |         9000 |
+| Perfume       |         3500 |
+| Badminton Kit |         2800 |
+| Camera        |        45000 |
+| Jacket        |         3200 |
+| Moisturizer   |         1200 |
+| Gym Gloves    |          900 |
+| Earbuds       |         2500 |
+| T-Shirt       |         1800 |
++---------------+--------------+
+20 rows in set (0.00 sec)
+
+79. mysql> Select quantity, MOD(quantity,2) from sales;
++----------+-----------------+
+| quantity | MOD(quantity,2) |
++----------+-----------------+
+|        1 |               1 |
+|        2 |               0 |
+|        3 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        2 |               0 |
+|        1 |               1 |
+|        2 |               0 |
+|        4 |               0 |
+|        1 |               1 |
+|        2 |               0 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        2 |               0 |
+|        3 |               1 |
+|        2 |               0 |
+|        3 |               1 |
++----------+-----------------+
+20 rows in set (0.01 sec)
+
+80. mysql> Select quantity, MOD(quantity,3) from sales;
++----------+-----------------+
+| quantity | MOD(quantity,3) |
++----------+-----------------+
+|        1 |               1 |
+|        2 |               2 |
+|        3 |               0 |
+|        1 |               1 |
+|        1 |               1 |
+|        2 |               2 |
+|        1 |               1 |
+|        2 |               2 |
+|        4 |               1 |
+|        1 |               1 |
+|        2 |               2 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        1 |               1 |
+|        2 |               2 |
+|        3 |               0 |
+|        2 |               2 |
+|        3 |               0 |
++----------+-----------------+
+20 rows in set (0.00 sec)
+
+81. mysql> Select curdate();
++------------+
+| curdate()  |
++------------+
+| 2026-06-20 |
++------------+
+1 row in set (0.02 sec)
+
+82. mysql> Select curtime();
++-----------+
+| curtime() |
++-----------+
+| 14:44:04  |
++-----------+
+1 row in set (0.00 sec)
+
+83. mysql> Select now();
++---------------------+
+| now()               |
++---------------------+
+| 2026-06-20 14:44:16 |
++---------------------+
+1 row in set (0.01 sec)
+
+84. mysql> Select order_date, Year (order_date) from sales;
++------------+-------------------+
+| order_date | Year (order_date) |
++------------+-------------------+
+| 2026-01-10 |              2026 |
+| 2026-01-11 |              2026 |
+| 2026-01-12 |              2026 |
+| 2026-01-13 |              2026 |
+| 2026-01-14 |              2026 |
+| 2026-01-15 |              2026 |
+| 2026-01-16 |              2026 |
+| 2026-01-17 |              2026 |
+| 2026-01-18 |              2026 |
+| 2026-01-19 |              2026 |
+| 2026-01-20 |              2026 |
+| 2026-01-21 |              2026 |
+| 2026-01-22 |              2026 |
+| 2026-01-23 |              2026 |
+| 2026-01-24 |              2026 |
+| 2026-01-25 |              2026 |
+| 2026-01-26 |              2026 |
+| 2026-01-27 |              2026 |
+| 2026-01-28 |              2026 |
+| 2026-01-29 |              2026 |
++------------+-------------------+
+20 rows in set (0.02 sec)
+
+85. mysql> Select order_date,month(order_date) from sales;
++------------+-------------------+
+| order_date | month(order_date) |
++------------+-------------------+
+| 2026-01-10 |                 1 |
+| 2026-01-11 |                 1 |
+| 2026-01-12 |                 1 |
+| 2026-01-13 |                 1 |
+| 2026-01-14 |                 1 |
+| 2026-01-15 |                 1 |
+| 2026-01-16 |                 1 |
+| 2026-01-17 |                 1 |
+| 2026-01-18 |                 1 |
+| 2026-01-19 |                 1 |
+| 2026-01-20 |                 1 |
+| 2026-01-21 |                 1 |
+| 2026-01-22 |                 1 |
+| 2026-01-23 |                 1 |
+| 2026-01-24 |                 1 |
+| 2026-01-25 |                 1 |
+| 2026-01-26 |                 1 |
+| 2026-01-27 |                 1 |
+| 2026-01-28 |                 1 |
+| 2026-01-29 |                 1 |
++------------+-------------------+
+20 rows in set (0.01 sec)
+
+86. mysql> Select order_date,day(order_date) from sales;
++------------+-----------------+
+| order_date | day(order_date) |
++------------+-----------------+
+| 2026-01-10 |              10 |
+| 2026-01-11 |              11 |
+| 2026-01-12 |              12 |
+| 2026-01-13 |              13 |
+| 2026-01-14 |              14 |
+| 2026-01-15 |              15 |
+| 2026-01-16 |              16 |
+| 2026-01-17 |              17 |
+| 2026-01-18 |              18 |
+| 2026-01-19 |              19 |
+| 2026-01-20 |              20 |
+| 2026-01-21 |              21 |
+| 2026-01-22 |              22 |
+| 2026-01-23 |              23 |
+| 2026-01-24 |              24 |
+| 2026-01-25 |              25 |
+| 2026-01-26 |              26 |
+| 2026-01-27 |              27 |
+| 2026-01-28 |              28 |
+| 2026-01-29 |              29 |
++------------+-----------------+
+20 rows in set (0.01 sec)
+
+87. mysql> Select * from sales where month(order_date) = 1;
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop        | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt         | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick      | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile        | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       5 | Aman          | Male   |   28 | Indore | Sports      | Cricket Bat   | Cash         |        1 |  3000.00 |    4.1 | 2026-01-14 |
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones    | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans         | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football      | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash     | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet        | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
+|      11 | Pooja         | Female |   27 | Pune   | Fashion     | Kurti         | UPI          |        2 |  1700.00 |    4.3 | 2026-01-20 |
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer   | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves    | Cash         |        3 |   900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt       | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+20 rows in set (0.03 sec)
+
+88. mysql> Select * from sales where order_date < '2026-01-20';
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+|       1 | Akash         | Male   |   24 | Pune   | Electronics | Laptop       | UPI          |        1 | 55000.00 |    4.8 | 2026-01-10 |
+|       2 | Rahul         | Male   |   26 | Mumbai | Fashion     | Shirt        | Card         |        2 |  2500.00 |    4.2 | 2026-01-11 |
+|       3 | Sneha         | Female |   23 | Delhi  | Beauty      | Lipstick     | UPI          |        3 |  1500.00 |    4.5 | 2026-01-12 |
+|       4 | Priya         | Female |   25 | Pune   | Electronics | Mobile       | Card         |        1 | 25000.00 |    4.7 | 2026-01-13 |
+|       5 | Aman          | Male   |   28 | Indore | Sports      | Cricket Bat  | Cash         |        1 |  3000.00 |    4.1 | 2026-01-14 |
+|       6 | Rohit         | Male   |   27 | Mumbai | Electronics | Headphones   | UPI          |        2 |  4000.00 |    4.3 | 2026-01-15 |
+|       7 | Riya          | Female |   24 | Delhi  | Fashion     | Jeans        | Card         |        1 |  2200.00 |    4.4 | 2026-01-16 |
+|       8 | Karan         | Male   |   29 | Pune   | Sports      | Football     | Cash         |        2 |  1800.00 |    4.0 | 2026-01-17 |
+|       9 | Neha          | Female |   22 | Bhopal | Beauty      | Face Wash    | UPI          |        4 |   800.00 |    4.6 | 2026-01-18 |
+|      10 | Vikas         | Male   |   31 | Jaipur | Electronics | Tablet       | Card         |        1 | 18000.00 |    4.5 | 2026-01-19 |
++---------+---------------+--------+------+--------+-------------+--------------+--------------+----------+----------+--------+------------+
+10 rows in set (0.01 sec)
+
+89. mysql> Select * from sales where order_date > '2026-01-20';
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+| sale_id | customer_name | gender | age  | city   | category    | product_name  | payment_mode | quantity | price    | rating | order_date |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+|      12 | Arjun         | Male   |   30 | Delhi  | Electronics | Smart Watch   | Card         |        1 |  9000.00 |    4.6 | 2026-01-21 |
+|      13 | Anjali        | Female |   26 | Mumbai | Beauty      | Perfume       | Cash         |        1 |  3500.00 |    4.2 | 2026-01-22 |
+|      14 | Yash          | Male   |   25 | Indore | Sports      | Badminton Kit | UPI          |        1 |  2800.00 |    4.4 | 2026-01-23 |
+|      15 | Meera         | Female |   28 | Pune   | Electronics | Camera        | Card         |        1 | 45000.00 |    4.9 | 2026-01-24 |
+|      16 | Sahil         | Male   |   24 | Bhopal | Fashion     | Jacket        | UPI          |        1 |  3200.00 |    4.1 | 2026-01-25 |
+|      17 | Nikita        | Female |   29 | Jaipur | Beauty      | Moisturizer   | Card         |        2 |  1200.00 |    4.7 | 2026-01-26 |
+|      18 | Harsh         | Male   |   32 | Delhi  | Sports      | Gym Gloves    | Cash         |        3 |   900.00 |    4.0 | 2026-01-27 |
+|      19 | Simran        | Female |   23 | Mumbai | Electronics | Earbuds       | UPI          |        2 |  2500.00 |    4.5 | 2026-01-28 |
+|      20 | Deepak        | Male   |   27 | Pune   | Fashion     | T-Shirt       | Card         |        3 |  1800.00 |    4.2 | 2026-01-29 |
++---------+---------------+--------+------+--------+-------------+---------------+--------------+----------+----------+--------+------------+
+9 rows in set (0.00 sec)
+
+90. mysql> Select Max(order_date) from sales;
++-----------------+
+| Max(order_date) |
++-----------------+
+| 2026-01-29      |
++-----------------+
+1 row in set (0.07 sec)
+
+91. Update sales set city ="Nagpur" where customer_name = "Akash";
+92. Update *,4.9 from sales where customer_name = "Rahul";
+93. Update customer_name, payment_mode, 'UPI' from sales where payment_mode = 'Card';
+94. Update product_name,price,price + 500 from sales;
+95. Update product_name, price, price - 100 from sales;
+96. Update product_name,category,'gadgets' from sales where category = 'Electronics';
+97. Update customer_name,city,'Nagpur' from sales where city ='Pune';
+98. Update * , 5 from sales where produc_name = "laptop";
+99. Update product_name, "gaming laptop" from sales where product_name = 'Laptop';
+100. Update customer_name, 'Aakash' from sales where customer_name = 'Akash';
+101. Delete * from sales where customer_name = 'Akash';
+102. Delete * from sales where category = 'Sports';
+103. Delete * from sales where rating < 4.0;
+104. Delete * from sales where payment_mode = 'Cash';
+105. Delete * from sales where city= 'Jaipur';
+106. mysql> select count(sale_id), city from sales group by city;
++----------------+--------+
+| count(sale_id) | city   |
++----------------+--------+
+|              6 | Pune   |
+|              4 | Mumbai |
+|              4 | Delhi  |
+|              2 | Indore |
+|              2 | Bhopal |
+|              2 | Jaipur |
++----------------+--------+
+6 rows in set (0.04 sec)
+
+107. mysql> select count(sale_id), category from sales group by category;
++----------------+-------------+
+| count(sale_id) | category    |
++----------------+-------------+
+|              7 | Electronics |
+|              5 | Fashion     |
+|              4 | Beauty      |
+|              4 | Sports      |
++----------------+-------------+
+4 rows in set (0.01 sec)
+
+108. mysql> select count(sale_id), payment_mode from sales group by payment_mode;
++----------------+--------------+
+| count(sale_id) | payment_mode |
++----------------+--------------+
+|              8 | UPI          |
+|              8 | Card         |
+|              4 | Cash         |
++----------------+--------------+
+3 rows in set (0.01 sec)
+
+109. mysql> select count(sale_id), gender from sales group by gender;
++----------------+--------+
+| count(sale_id) | gender |
++----------------+--------+
+|             11 | Male   |
+|              9 | Female |
++----------------+--------+
+2 rows in set (0.00 sec)
+
+110.. mysql> select sum(quantity*price), city from sales group by city;
++---------------------+--------+
+| sum(quantity*price) | city   |
++---------------------+--------+
+|           137400.00 | Pune   |
+|            21500.00 | Mumbai |
+|            18400.00 | Delhi  |
+|             5800.00 | Indore |
+|             6400.00 | Bhopal |
+|            20400.00 | Jaipur |
++---------------------+--------+
+6 rows in set (0.01 sec)
+
+111. mysql> select sum(quantity*price), category from sales group by category;
++---------------------+-------------+
+| sum(quantity*price) | category    |
++---------------------+-------------+
+|           165000.00 | Electronics |
+|            19200.00 | Fashion     |
+|            13600.00 | Beauty      |
+|            12100.00 | Sports      |
++---------------------+-------------+
+4 rows in set (0.00 sec)
+
+112. mysql> select sum(quantity*price), payment_mode from sales group by payment_mode;
++---------------------+--------------+
+| sum(quantity*price) | payment_mode |
++---------------------+--------------+
+|            85100.00 | UPI          |
+|           112000.00 | Card         |
+|            12800.00 | Cash         |
++---------------------+--------------+
+3 rows in set (0.01 sec)
+
+113. mysql> select sum(quantity*price), city from sales group by city;
++---------------------+--------+
+| sum(quantity*price) | city   |
++---------------------+--------+
+|           137400.00 | Pune   |
+|            21500.00 | Mumbai |
+|            18400.00 | Delhi  |
+|             5800.00 | Indore |
+|             6400.00 | Bhopal |
+|            20400.00 | Jaipur |
++---------------------+--------+
+6 rows in set (0.07 sec)
+
+14. mysql> select avg(quantity*price), category from sales group by category;
++---------------------+-------------+
+| avg(quantity*price) | category    |
++---------------------+-------------+
+|        23571.428571 | Electronics |
+|         3840.000000 | Fashion     |
+|         3400.000000 | Beauty      |
+|         3025.000000 | Sports      |
++---------------------+-------------+
+4 rows in set (0.01 sec)
+
+115. mysql> select max(quantity*price), city from sales group by city;
++---------------------+--------+
+| max(quantity*price) | city   |
++---------------------+--------+
+|            55000.00 | Pune   |
+|             8000.00 | Mumbai |
+|             9000.00 | Delhi  |
+|             3000.00 | Indore |
+|             3200.00 | Bhopal |
+|            18000.00 | Jaipur |
++---------------------+--------+
+6 rows in set (0.02 sec)
+
+116. mysql> select min(quantity*price), city from sales group by city;
++---------------------+--------+
+| min(quantity*price) | city   |
++---------------------+--------+
+|             3400.00 | Pune   |
+|             3500.00 | Mumbai |
+|             2200.00 | Delhi  |
+|             2800.00 | Indore |
+|             3200.00 | Bhopal |
+|             2400.00 | Jaipur |
++---------------------+--------+
+6 rows in set (0.00 sec)
+
+117. mysql> select min(quantity*price), category from sales group by category;
++---------------------+-------------+
+| min(quantity*price) | category    |
++---------------------+-------------+
+|             5000.00 | Electronics |
+|             2200.00 | Fashion     |
+|             2400.00 | Beauty      |
+|             2700.00 | Sports      |
++---------------------+-------------+
+4 rows in set (0.00 sec)
+
+118. mysql> select max(quantity*price), category from sales group by category;
++---------------------+-------------+
+| max(quantity*price) | category    |
++---------------------+-------------+
+|            55000.00 | Electronics |
+|             5400.00 | Fashion     |
+|             4500.00 | Beauty      |
+|             3600.00 | Sports      |
++---------------------+-------------+
+4 rows in set (0.00 sec)
+
+119. mysql> select max(quantity*price), city, category from sales group by category,city;
++---------------------+--------+-------------+
+| max(quantity*price) | city   | category    |
++---------------------+--------+-------------+
+|            55000.00 | Pune   | Electronics |
+|             5000.00 | Mumbai | Fashion     |
+|             4500.00 | Delhi  | Beauty      |
+|             3000.00 | Indore | Sports      |
+|             8000.00 | Mumbai | Electronics |
+|             2200.00 | Delhi  | Fashion     |
+|             3600.00 | Pune   | Sports      |
+|             3200.00 | Bhopal | Beauty      |
+|            18000.00 | Jaipur | Electronics |
+|             5400.00 | Pune   | Fashion     |
+|             9000.00 | Delhi  | Electronics |
+|             3500.00 | Mumbai | Beauty      |
+|             3200.00 | Bhopal | Fashion     |
+|             2400.00 | Jaipur | Beauty      |
+|             2700.00 | Delhi  | Sports      |
++---------------------+--------+-------------+
+15 rows in set (0.01 sec)
+
+120. mysql> select max(quantity*price), city, payment_mode from sales group by payment_mode,city;
++---------------------+--------+--------------+
+| max(quantity*price) | city   | payment_mode |
++---------------------+--------+--------------+
+|            55000.00 | Pune   | UPI          |
+|             5000.00 | Mumbai | Card         |
+|             4500.00 | Delhi  | UPI          |
+|            45000.00 | Pune   | Card         |
+|             3000.00 | Indore | Cash         |
+|             8000.00 | Mumbai | UPI          |
+|             9000.00 | Delhi  | Card         |
+|             3600.00 | Pune   | Cash         |
+|             3200.00 | Bhopal | UPI          |
+|            18000.00 | Jaipur | Card         |
+|             3500.00 | Mumbai | Cash         |
+|             2800.00 | Indore | UPI          |
+|             2700.00 | Delhi  | Cash         |
++---------------------+--------+--------------+
+13 rows in set (0.00 sec)
+
+121. mysql> select sum(quantity*price), city from sales group by city having sum(quantity*price) > 50000;
++---------------------+------+
+| sum(quantity*price) | city |
++---------------------+------+
+|           137400.00 | Pune |
++---------------------+------+
+1 row in set (0.07 sec)
+
+122. mysql> select sum(quantity*price), category from sales group by category having sum(quantity*price) > 60000;
++---------------------+-------------+
+| sum(quantity*price) | category    |
++---------------------+-------------+
+|           165000.00 | Electronics |
++---------------------+-------------+
+1 row in set (0.01 sec)
+
+123. mysql> select avg(quantity*price), city from sales group by city having avg(quantity*price) > 10000;
++---------------------+--------+
+| avg(quantity*price) | city   |
++---------------------+--------+
+|        22900.000000 | Pune   |
+|        10200.000000 | Jaipur |
++---------------------+--------+
+2 rows in set (0.00 sec)
+
+124. mysql> select avg(rating), category from sales group by category having avg(rating) > 4.5;
++-------------+-------------+
+| avg(rating) | category    |
++-------------+-------------+
+|     4.61429 | Electronics |
++-------------+-------------+
+1 row in set (0.01 sec)
+
+125. mysql> select count(sale_id), city from sales group by city having count(sale_id) > 3;
++----------------+--------+
+| count(sale_id) | city   |
++----------------+--------+
+|              6 | Pune   |
+|              4 | Mumbai |
+|              4 | Delhi  |
++----------------+--------+
+3 rows in set (0.00 sec)
+
+126. mysql> select count(sale_id), category from sales group by category having count(sale_id) > 2;
++----------------+-------------+
+| count(sale_id) | category    |
++----------------+-------------+
+|              7 | Electronics |
+|              5 | Fashion     |
+|              4 | Beauty      |
+|              4 | Sports      |
++----------------+-------------+
+4 rows in set (0.01 sec)
+
+127. mysql> select count(sale_id), payment_mode from sales group by payment_mode having count(sale_id) > 5;
++----------------+--------------+
+| count(sale_id) | payment_mode |
++----------------+--------------+
+|              8 | UPI          |
+|              8 | Card         |
++----------------+--------------+
+2 rows in set (0.02 sec)
+
+128. mysql> select max(quantity*price), city from sales group by city having max(quantity*price) > 40000;
++---------------------+------+
+| max(quantity*price) | city |
++---------------------+------+
+|            55000.00 | Pune |
++---------------------+------+
+1 row in set (0.04 sec)
+
+129. mysql> select min(quantity*price), category from sales group by category having min(quantity*price) > 1500;
++---------------------+-------------+
+| min(quantity*price) | category    |
++---------------------+-------------+
+|             5000.00 | Electronics |
+|             2200.00 | Fashion     |
+|             2400.00 | Beauty      |
+|             2700.00 | Sports      |
++---------------------+-------------+
+4 rows in set (0.01 sec)
+
+130. mysql> select avg(age), city from sales group by city having avg(age) > 25;
++----------+--------+
+| avg(age) | city   |
++----------+--------+
+|  26.6667 | Pune   |
+|  25.5000 | Mumbai |
+|  27.2500 | Delhi  |
+|  26.5000 | Indore |
+|  30.0000 | Jaipur |
++----------+--------+
+5 rows in set (0.02 sec)
+
+131. mysql> Select sum(quantity*price),city,payment_mode from sales where payment_mode = "UPI" group by city;
++---------------------+--------+--------------+
+| sum(quantity*price) | city   | payment_mode |
++---------------------+--------+--------------+
+|            58400.00 | Pune   | UPI          |
+|             4500.00 | Delhi  | UPI          |
+|            13000.00 | Mumbai | UPI          |
+|             6400.00 | Bhopal | UPI          |
+|             2800.00 | Indore | UPI          |
++---------------------+--------+--------------+
+5 rows in set (0.03 sec)
+
+132. mysql> Select sum(quantity*price),city,category from sales where category = "Electronics" group by city;
++---------------------+--------+-------------+
+| sum(quantity*price) | city   | category    |
++---------------------+--------+-------------+
+|           125000.00 | Pune   | Electronics |
+|            13000.00 | Mumbai | Electronics |
+|            18000.00 | Jaipur | Electronics |
+|             9000.00 | Delhi  | Electronics |
++---------------------+--------+-------------+
+4 rows in set (0.01 sec)
+
+133. mysql> Select sum(quantity*price),city,gender from sales where gender = "Female" group by city;
++---------------------+--------+--------+
+| sum(quantity*price) | city   | gender |
++---------------------+--------+--------+
+|             6700.00 | Delhi  | Female |
+|            73400.00 | Pune   | Female |
+|             3200.00 | Bhopal | Female |
+|             8500.00 | Mumbai | Female |
+|             2400.00 | Jaipur | Female |
++---------------------+--------+--------+
+5 rows in set (0.00 sec)
+
+134. mysql> Select sum(quantity*price),city from sales group by city having sum(quantity*price) > 5000;
++---------------------+--------+
+| sum(quantity*price) | city   |
++---------------------+--------+
+|           137400.00 | Pune   |
+|            21500.00 | Mumbai |
+|            18400.00 | Delhi  |
+|             5800.00 | Indore |
+|             6400.00 | Bhopal |
+|            20400.00 | Jaipur |
++---------------------+--------+
+6 rows in set (0.01 sec)
+
+135. mysql> Select sum(quantity*price), city from sales where quantity*price > 5000 group by city having sum(quantity*price) > 50000;
++---------------------+------+
+| sum(quantity*price) | city |
++---------------------+------+
+|           130400.00 | Pune |
++---------------------+------+
+1 row in set (0.03 sec)
+
+136. mysql> Select category, count(payment_mode) from sales group by category having count(payment_mode) > 2;
++-------------+---------------------+
+| category    | count(payment_mode) |
++-------------+---------------------+
+| Electronics |                   7 |
+| Fashion     |                   5 |
+| Beauty      |                   4 |
+| Sports      |                   4 |
++-------------+---------------------+
+4 rows in set (0.01 sec)
+
+137. mysql> Select category, sum(quantity*price), payment_mode from sales where payment_mode = "Card" group by category having sum(quantity*price) > 10000;
++-------------+---------------------+--------------+
+| category    | sum(quantity*price) | payment_mode |
++-------------+---------------------+--------------+
+| Fashion     |            12600.00 | Card         |
+| Electronics |            97000.00 | Card         |
++-------------+---------------------+--------------+
+2 rows in set (0.02 sec)
+
+138. mysql> Select category, sum(quantity) from sales where rating > 4.5 group by category;
++-------------+---------------+
+| category    | sum(quantity) |
++-------------+---------------+
+| Electronics |             4 |
+| Beauty      |             6 |
++-------------+---------------+
+2 rows in set (0.01 sec)
+
+139. mysql> Select city, sum(quantity*price) from sales where age > 25 group by city;
++--------+---------------------+
+| city   | sum(quantity*price) |
++--------+---------------------+
+| Mumbai |            16500.00 |
+| Indore |             3000.00 |
+| Pune   |            57400.00 |
+| Jaipur |            20400.00 |
+| Delhi  |            11700.00 |
++--------+---------------------+
+5 rows in set (0.01 sec)
+
+140. mysql> Select city, sum(quantity*price) from sales where age > 25 group by city having sum(quantity*price) > 20000;
++--------+---------------------+
+| city   | sum(quantity*price) |
++--------+---------------------+
+| Pune   |            57400.00 |
+| Jaipur |            20400.00 |
++--------+---------------------+
+2 rows in set (0.01 sec)
+
+141. mysql> Select city, sum(price*quantity) from sales group by city order by sum(price*quantity) DESC limit 1;
++------+---------------------+
+| city | sum(price*quantity) |
++------+---------------------+
+| Pune |           137400.00 |
++------+---------------------+
+1 row in set (0.14 sec)
+
+142. mysql> Select category, sum(price*quantity) from sales group by category order by sum(price*quantity) DESC limit 1;
++-------------+---------------------+
+| category    | sum(price*quantity) |
++-------------+---------------------+
+| Electronics |           165000.00 |
++-------------+---------------------+
+1 row in set (0.00 sec)
+
+143. mysql> Select payment_mode ,count(payment_mode) from sales group by payment_mode order by count(payment_mode) DESC limit 1;
++--------------+---------------------+
+| payment_mode | count(payment_mode) |
++--------------+---------------------+
+| UPI          |                   8 |
++--------------+---------------------+
+1 row in set (0.01 sec)
+
+144. mysql> Select category ,avg(rating) from sales group by category order by avg(rating) DESC limit 1;
++-------------+-------------+
+| category    | avg(rating) |
++-------------+-------------+
+| Electronics |     4.61429 |
++-------------+-------------+
+1 row in set (0.01 sec)
+
+145. mysql> Select customer_name, sum(price*quantity) from sales group by customer_name order by sum(quantity*price) DESC limit 1;
++---------------+---------------------+
+| customer_name | sum(price*quantity) |
++---------------+---------------------+
+| Akash         |            55000.00 |
++---------------+---------------------+
+1 row in set (0.02 sec)
+
+146. mysql> Select product_name, sum(quantity) from sales group by product_name order by sum(quantity) DESC limit 1;
++--------------+---------------+
+| product_name | sum(quantity) |
++--------------+---------------+
+| Face Wash    |             4 |
++--------------+---------------+
+1 row in set (0.00 sec)
+
+147. mysql> Select city, sum(price*quantity) from sales group by city order by sum(quantity*price) DESC limit 3;
++--------+---------------------+
+| city   | sum(price*quantity) |
++--------+---------------------+
+| Pune   |           137400.00 |
+| Mumbai |            21500.00 |
+| Jaipur |            20400.00 |
++--------+---------------------+
+3 rows in set (0.01 sec)
+
+148. mysql> Select category, sum(price*quantity) from sales group by category order by sum(quantity*price) DESC limit 3;
++-------------+---------------------+
+| category    | sum(price*quantity) |
++-------------+---------------------+
+| Electronics |           165000.00 |
+| Fashion     |            19200.00 |
+| Beauty      |            13600.00 |
++-------------+---------------------+
+3 rows in set (0.01 sec)
+
+149. mysql> Select monthname(order_date), count(*), sum(quantity),sum(quantity*price) from sales group by monthname(order_date);
++-----------------------+----------+---------------+---------------------+
+| monthname(order_date) | count(*) | sum(quantity) | sum(quantity*price) |
++-----------------------+----------+---------------+---------------------+
+| January               |       20 |            35 |           209900.00 |
++-----------------------+----------+---------------+---------------------+
+1 row in set (0.01 sec)
+
+150. mysql> Select city, category, count(*), sum(quantity), sum(quantity*price), round(avg(rating),2) from sales group by city, category having sum(quantity*price) > 5000 order by sum(quantity*price);
++--------+-------------+----------+---------------+---------------------+----------------------+
+| city   | category    | count(*) | sum(quantity) | sum(quantity*price) | round(avg(rating),2) |
++--------+-------------+----------+---------------+---------------------+----------------------+
+| Indore | Sports      |        2 |             2 |             5800.00 |                 4.25 |
+| Pune   | Fashion     |        2 |             5 |             8800.00 |                 4.25 |
+| Delhi  | Electronics |        1 |             1 |             9000.00 |                 4.60 |
+| Mumbai | Electronics |        2 |             4 |            13000.00 |                 4.40 |
+| Jaipur | Electronics |        1 |             1 |            18000.00 |                 4.50 |
+| Pune   | Electronics |        3 |             3 |           125000.00 |                 4.80 |
++--------+-------------+----------+---------------+---------------------+----------------------+
+6 rows in set (0.05 sec)
